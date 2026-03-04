@@ -33,116 +33,109 @@ th { background: #f4f4f4; }
 
 /* --- MOBILE RESPONSIVE STYLES --- */
 
-@media screen and (max-width: 600px) {
-    /* 1. Body & Spacing */
+@media screen and (max-width: 650px) {
+    /* Adjust main padding so panels don't touch screen edges */
     body {
         padding: 10px;
     }
 
-    /* 2. Navigation - Make buttons stack or fit side-by-side */
+    /* Make Navigation buttons fit side-by-side */
     nav {
         display: flex;
         width: 100%;
-        gap: 8px;
+        justify-content: center;
+        gap: 5px;
     }
 
     nav button {
         flex: 1;
         padding: 12px 5px;
         font-size: 14px;
-        white-space: nowrap; /* Prevents text wrapping */
+        margin: 0;
     }
 
-    /* 3. Panels - Full width on mobile */
+    /* Panels take up full width on mobile */
     .panel {
         width: 100%;
-        padding: 15px;
-        border-radius: 10px;
+        padding: 20px;
+        box-sizing: border-box;
     }
 
-    /* 4. Form Inputs - Improve touch targets */
+    /* Fix video to ensure it covers the background without zooming awkwardly */
+    #myVideo {
+        object-fit: cover;
+    }
+
+    /* Form Inputs: 16px font prevents iOS auto-zoom on focus */
     input, select {
-        font-size: 16px; /* Critical: Prevents iOS from zooming in automatically */
+        font-size: 16px;
         padding: 14px;
     }
 
-    /* 5. Quiz Options - Larger buttons for thumbs */
-    .option-btn {
-        padding: 18px 15px;
-        margin: 12px 0;
-        font-size: 16px;
+    /* Admin Tabs: make them wrap if buttons are too long */
+    .tabs {
+        flex-wrap: wrap;
+    }
+    
+    .tabs button {
+        flex: 1;
+        text-align: center;
     }
 
-    /* 6. Admin Table - Convert to Mobile Cards */
-    /* This makes the table readable without side-scrolling */
-    #results-table, 
-    #results-table thead, 
-    #results-table tbody, 
-    #results-table th, 
-    #results-table td, 
-    #results-table tr {
-        display: block; 
+    /* --- RESPONSIVE TABLE --- */
+    /* This turns the table into "cards" so you don't have to scroll sideways */
+    table, thead, tbody, th, td, tr {
+        display: block;
     }
 
-    /* Hide table headers but keep them for accessibility */
-    #results-table thead tr {
+    thead tr {
         position: absolute;
         top: -9999px;
         left: -9999px;
     }
 
-    #results-table tr {
-        border: 1px solid #ddd;
+    tr {
+        border: 1px solid #ccc;
         margin-bottom: 10px;
-        background: rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.1);
         border-radius: 8px;
-        padding: 10px;
     }
 
-    #results-table td {
+    td {
         border: none;
         position: relative;
-        padding-left: 50%; /* Push text to the right */
-        text-align: right;
-        min-height: 30px;
-        border-bottom: 1px solid #eee;
+        padding-left: 50% !important;
+        text-align: right !important;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
     }
 
-    #results-table td:last-child {
+    td:last-child {
         border-bottom: none;
     }
 
-    /* Label each data point using the :before pseudo-element */
-    #results-table td:before {
+    /* Labels for the table data */
+    td:before {
         position: absolute;
         left: 10px;
         width: 45%;
-        padding-right: 10px;
-        white-space: nowrap;
         text-align: left;
         font-weight: bold;
-        color: #333;
+        color: #fff; /* White labels for your purple panel */
     }
 
-    /* Label definitions for the Admin Results table */
-    #results-table td:nth-of-type(1):before { content: "Student:"; }
-    #results-table td:nth-of-type(2):before { content: "Score:"; }
-    #results-table td:nth-of-type(3):before { content: "Date:"; }
-
-    /* 7. Tabs - Stack them or scroll them */
-    .tabs {
-        flex-direction: row;
-        justify-content: space-between;
-    }
-    
-    .tabs button {
-        font-size: 12px;
-        padding: 8px;
-    }
+    /* Define labels for each column */
+    td:nth-of-type(1):before { content: "Student:"; }
+    td:nth-of-type(2):before { content: "Score:"; }
+    td:nth-of-type(3):before { content: "Date:"; }
 }
 
-/* --- OPTIONAL: Extra small devices (iPhone SE, etc.) --- */
-@media screen and (max-width: 320px) {
-    h2 { font-size: 18px; }
-    nav button { font-size: 12px; }
+/* Extra small screens */
+@media screen and (max-width: 380px) {
+    nav button {
+        font-size: 12px;
+    }
+    
+    .panel h2 {
+        font-size: 1.2rem;
+    }
 }
